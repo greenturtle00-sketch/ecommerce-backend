@@ -1,47 +1,53 @@
 const cartService = require("../services/cart.service");
 
-const createCart = async (req, res) => {
+const createCart = async (req, res, next) => {
   try {
-    const cart = await cartService.createCart(req.body);
+    const cart = await cartService.createCart();
     res.status(201).json(cart);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
 
-const getAllCarts = async (req, res) => {
+const getAllCarts = async (req, res, next) => {
   try {
     const carts = await cartService.getAllCarts();
     res.status(200).json(carts);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
 
-const getCartById = async (req, res) => {
+const getCartById = async (req, res, next) => {
   try {
     const cart = await cartService.getCartById(req.params.id);
+
+    if (!cart) {
+      return res.status(404).json({
+        success: false,
+        message: "Cart not found",
+      });
+    }
+
     res.status(200).json(cart);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
 
-const updateCart = async (req, res) => {
+const addItemToCart = async (req, res, next) => {
   try {
-    const cart = await cartService.updateCart(req.params.id, req.body);
+    const { product, quantity } = req.body;
+
+    const cart = await cartService.addItemToCart(
+      req.params.id,
+      product,
+      quantity
+    );
+
     res.status(200).json(cart);
   } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-};
-
-const deleteCart = async (req, res) => {
-  try {
-    await cartService.deleteCart(req.params.id);
-    res.status(200).json({ message: "Cart deleted successfully" });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
 
@@ -49,6 +55,5 @@ module.exports = {
   createCart,
   getAllCarts,
   getCartById,
-  updateCart,
-  deleteCart,
+  addItemToCart,
 };

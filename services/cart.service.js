@@ -1,31 +1,37 @@
 const Cart = require("../models/cart.model");
 
-const createCart = async (data) => {
-  return await Cart.create(data);
+const createCart = async () => {
+  return await Cart.create({ items: [] });
 };
 
 const getAllCarts = async () => {
-  return await Cart.find().populate("product");
+  return await Cart.find().populate("items.product");
 };
 
 const getCartById = async (id) => {
-  return await Cart.findById(id).populate("product");
+  return await Cart.findById(id).populate("items.product");
 };
 
-const updateCart = async (id, data) => {
-  return await Cart.findByIdAndUpdate(id, data, {
-    new: true,
+const addItemToCart = async (cartId, productId, quantity) => {
+  const cart = await Cart.findById(cartId);
+
+  if (!cart) {
+    throw new Error("Cart not found");
+  }
+
+  cart.items.push({
+    product: productId,
+    quantity,
   });
-};
 
-const deleteCart = async (id) => {
-  return await Cart.findByIdAndDelete(id);
+  await cart.save();
+
+  return await Cart.findById(cartId).populate("items.product");
 };
 
 module.exports = {
   createCart,
   getAllCarts,
   getCartById,
-  updateCart,
-  deleteCart,
+  addItemToCart,
 };
