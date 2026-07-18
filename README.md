@@ -1,24 +1,32 @@
-# ECommerce Backend API
+# Ecommerce Backend API
 
-## Project Description
+## Project Goal
 
-This project is a RESTful API for a simple eCommerce application built using Node.js, Express.js, and MongoDB.
+The eCommerce Backend API provides RESTful endpoints to manage products and shopping carts using Node.js, Express, and MongoDB.
 
-It allows users to manage products and shopping carts through REST API endpoints.
+## User Stories
 
-## Technologies Used
-
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- Dotenv
-- Postman
-- Git & GitHub
+- As a shopper, I can view all available products.
+- As a shopper, I can create a cart and add products to it.
+- As an admin, I can create, update, and delete products.
 
 ## Installation
 
-Clone the repository:
+```bash
+npm install
+```
+
+## Environment Variables
+
+Create a `.env` file:
+
+```env
+PORT=3000
+MONGO_URI=your_mongodb_connection_string
+```
+
+## Start the Server
 
 ```bash
-git clone <repository-url>
+npm start
+```
