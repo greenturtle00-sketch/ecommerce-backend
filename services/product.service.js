@@ -15,6 +15,7 @@ const getProductById = async (id) => {
 const updateProduct = async (id, data) => {
   return await Product.findByIdAndUpdate(id, data, {
     new: true,
+    runValidators: true,
   });
 };
 

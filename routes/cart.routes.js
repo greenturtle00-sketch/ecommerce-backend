@@ -9,8 +9,6 @@ router.get("/", cartController.getAllCarts);
 
 router.get("/:id", cartController.getCartById);
 
-router.put("/:id", cartController.updateCart);
-
-router.delete("/:id", cartController.deleteCart);
+router.post("/:id/items", cartController.addItemToCart);
 
 module.exports = router;
